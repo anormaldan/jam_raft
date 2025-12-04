@@ -79,8 +79,15 @@ public class WebSocketBroadcaster {
 
     private void logDebug(String message) {
         try {
-            String logPath = "c:/xampp/tomcat/webapps/jam-raft/debug_raft.log";
-            java.io.PrintWriter pw = new java.io.PrintWriter(new java.io.FileWriter(logPath, true));
+            // Usar ruta relativa desde el directorio temporal del sistema
+            String userHome = System.getProperty("user.home");
+            java.io.File logDir = new java.io.File(userHome, "jam-raft-logs");
+            if (!logDir.exists()) {
+                logDir.mkdirs();
+            }
+            java.io.File logFile = new java.io.File(logDir, "debug_raft.log");
+
+            java.io.PrintWriter pw = new java.io.PrintWriter(new java.io.FileWriter(logFile, true));
             pw.println(new java.util.Date() + ": [Broadcaster] " + message);
             pw.close();
         } catch (Exception e) {

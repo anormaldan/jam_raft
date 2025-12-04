@@ -25,6 +25,7 @@
         <url-pattern>/dashboard/*</url-pattern>
         <url-pattern>/media/*</url-pattern>
         <url-pattern>/queue/*</url-pattern>
+        <url-pattern>/api/*</url-pattern>
     </filter-mapping>
 
     <!-- Login Servlet -->
@@ -100,6 +101,26 @@
     <servlet-mapping>
         <servlet-name>DashboardServlet</servlet-name>
         <url-pattern>/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <!-- Library API Servlet -->
+    <servlet>
+        <servlet-name>LibraryServlet</servlet-name>
+        <servlet-class>com.jamraft.controller.LibraryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LibraryServlet</servlet-name>
+        <url-pattern>/api/library</url-pattern>
+    </servlet-mapping>
+
+    <!-- Claim Leadership Servlet -->
+    <servlet>
+        <servlet-name>ClaimLeadershipServlet</servlet-name>
+        <servlet-class>com.jamraft.controller.ClaimLeadershipServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ClaimLeadershipServlet</servlet-name>
+        <url-pattern>/api/claim-leadership</url-pattern>
     </servlet-mapping>
 
     <!-- Welcome Files -->

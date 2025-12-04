@@ -11,8 +11,15 @@ public class StateWebSocketV2 {
 
     private void logDebug(String message) {
         try {
-            String logPath = "c:/xampp/tomcat/webapps/jam-raft/debug_raft.log";
-            java.io.PrintWriter pw = new java.io.PrintWriter(new java.io.FileWriter(logPath, true));
+            // Usar ruta relativa desde el directorio temporal del sistema
+            String userHome = System.getProperty("user.home");
+            java.io.File logDir = new java.io.File(userHome, "jam-raft-logs");
+            if (!logDir.exists()) {
+                logDir.mkdirs();
+            }
+            java.io.File logFile = new java.io.File(logDir, "debug_raft.log");
+
+            java.io.PrintWriter pw = new java.io.PrintWriter(new java.io.FileWriter(logFile, true));
             pw.println(new java.util.Date() + ": [WebSocket] " + message);
             pw.close();
         } catch (Exception e) {
@@ -49,14 +56,27 @@ public class StateWebSocketV2 {
         if (queryString != null && queryString.contains("userId=")) {
             try {
                 String userIdStr = queryString.split("userId=")[1].split("&")[0];
-                int userId = Integer.parseInt(userIdStr);
-                com.jamraft.service.raft.RaftService.getInstance().unregisterNode(userId);
-                System.out.println("Unregistered node for user: " + userId);
-                logDebug("Unregistered node for user: " + userId);
+
+                // Validate that userIdStr is not "null" or empty
+                if (userIdStr != null && !userIdStr.isEmpty() && !"null".equals(userIdStr) && !"undefined".equals(userIdStr)) {
+                    int userId = Integer.parseInt(userIdStr);
+                    com.jamraft.service.raft.RaftService.getInstance().unregisterNode(userId);
+                    System.out.println("Unregistered node for user: " + userId);
+                    logDebug("Unregistered node for user: " + userId);
+                } else {
+                    System.out.println("Skipping unregister: Invalid userId in query string: " + userIdStr);
+                    logDebug("Skipping unregister: Invalid userId in query string: " + userIdStr);
+                }
+            } catch (NumberFormatException e) {
+                System.err.println("Error parsing userId: " + e.getMessage());
+                logDebug("Error parsing userId: " + e.getMessage());
             } catch (Exception e) {
                 System.err.println("Error unregistering node: " + e.getMessage());
                 logDebug("Error unregistering node: " + e.getMessage());
             }
+        } else {
+            System.out.println("No userId found in query string, skipping unregister");
+            logDebug("No userId found in query string, skipping unregister");
         }
     }
 

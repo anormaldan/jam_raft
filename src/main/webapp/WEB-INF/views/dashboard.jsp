@@ -12,7 +12,7 @@
                     <link rel="stylesheet" href="<%= request.getContextPath() %>/css/styles.css">
                 </head>
 
-                <body class="dashboard-page" data-user-id="<%= session.getAttribute(" userId") %>">
+                <body class="dashboard-page" data-user-id="<%= session.getAttribute("userId") %>">
                     <nav class="navbar">
                         <div class="nav-content">
                             <h1 class="logo">🎵 JAM-RAFT</h1>
@@ -42,6 +42,13 @@
                                                     <span class="status-dot"></span>
                                                     <span id="ws-text">Connecting...</span>
                                                 </div>
+
+                                                <!-- Claim Leadership Button (only visible when no leader) -->
+                                                <% if (leaderId == null) { %>
+                                                    <button class="btn btn-warning" id="claim-leadership-btn" onclick="claimLeadership()">
+                                                        👑 Become Leader
+                                                    </button>
+                                                <% } %>
                         </div>
 
                         <div class="grid">
@@ -53,8 +60,8 @@
                                     <div class="player-info">
                                         <span id="now-playing">No media playing</span>
                                     </div>
-                                    <audio id="audio-player" controls style="display: none;"></audio>
-                                    <video id="video-player" controls style="display: none;"></video>
+                                    <audio id="audio-player" controls style="display: none; width: 100%; margin-top: 10px;"></audio>
+                                    <video id="video-player" controls style="display: none; width: 100%; max-height: 400px; margin-top: 10px;"></video>
                                 </div>
 
                                 <% if (isLeader !=null && isLeader) { %>
@@ -157,6 +164,17 @@
                                     </div>
                                 </div>
                                 <% } %>
+                        </div>
+                    </div>
+
+                    <!-- Modal de notificación -->
+                    <div id="uploadModal" class="modal">
+                        <div class="modal-content">
+                            <span class="close-modal">&times;</span>
+                            <div class="modal-icon" id="modalIcon"></div>
+                            <h3 id="modalTitle"></h3>
+                            <p id="modalMessage"></p>
+                            <button class="btn btn-primary" id="modalBtn">OK</button>
                         </div>
                     </div>
 
